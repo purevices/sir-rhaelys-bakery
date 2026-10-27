@@ -21,8 +21,11 @@ export function CookieJourney({ enabled }: { enabled: boolean }) {
       const distance = end.top + end.height / 2 - remaining - innerHeight * .52;
       const progress = Math.max(0, Math.min(1, (.25 * innerHeight - remaining) / Math.max(1, distance + .25 * innerHeight)));
       const eased = progress * progress * (3 - 2 * progress);
-      const sourceY = start.top + start.height / 2 + Math.max(0, -remaining);
-      const x = start.left + start.width / 2 + (end.left + end.width / 2 - start.left - start.width / 2) * eased;
+      const heroProgress = Math.max(0, Math.min(1, -hero.top / Math.max(1, hero.height - innerHeight)));
+      const travel = innerHeight <= 740 ? 80 : innerWidth <= 700 ? 100 : Math.min(innerHeight * .17, 140);
+      const sourceY = start.top + start.height / 2 + Math.max(0, -remaining) + (heroProgress - .4) * travel;
+      // Move sideways early so the downward path clears the centered caption.
+      const x = start.left + start.width / 2 + (end.left + end.width / 2 - start.left - start.width / 2) * Math.sin(eased * Math.PI / 2);
       const y = sourceY + (end.top + end.height / 2 - sourceY) * eased;
       const size = start.width + (end.width - start.width) * eased;
       cookie.current!.style.transform = `translate3d(${x - 170}px,${y - 170}px,0) rotate(${-10 * eased}deg) scale(${size / 340})`;
@@ -34,6 +37,7 @@ export function CookieJourney({ enabled }: { enabled: boolean }) {
     addEventListener('resize', schedule);
     const observer = new ResizeObserver(schedule);
     observer.observe(track); observer.observe(target);
+    document.documentElement.classList.add('cookie-journey-ready');
     update();
     return () => {
       removeEventListener('scroll', schedule); removeEventListener('resize', schedule);

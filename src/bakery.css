@@ -1,0 +1,172 @@
+/* Sweet Bites / bakery editorial edition. Shared tokens keep every chapter coherent. */
+:root {
+  --background:#faf3e7;
+  --foreground:#35251d;
+  --muted:#eee2d0;
+  --muted-foreground:#776352;
+  --paper:#fffaf1;
+  --border:#d9c8b3;
+  --primary:#35251d;
+  --primary-foreground:#fffaf1;
+}
+html .app { --accent:#b74720; }
+.button { border-radius:100px; }
+.eyebrow { font-size:10px; letter-spacing:.18em; font-weight:600; }
+.question h3 { font-family:var(--body); font-size:14px; line-height:1.5; font-weight:600; }
+.question>div { font-size:14px; line-height:1.75; }
+.sample p, .calculator output, .budget-math, .plan-time strong, .time-comparison strong {
+  font-family:var(--body); font-variant-numeric:tabular-nums; letter-spacing:-.045em;
+}
+@media screen {
+  .site-header { padding-inline:4.5vw; border-bottom:0; }
+  .brand { color:var(--accent); font-size:42px; padding-right:22px; }
+  .header-label { font-size:9px; letter-spacing:.16em; }
+  .header-actions .button { font-size:12px; }
+  .header-actions .button:last-child { border:1px solid var(--border); padding:9px 17px; }
+  .deck-controls { background:var(--background); border-top:1px solid var(--border); padding-inline:4.5vw; }
+  .chapter-progress button span { height:3px; border-radius:3px; }
+  .centered-hero { height:240svh; }
+  .centered-hero .cover-sticky { background:var(--background); }
+  .centered-hero .cover-topline { margin-top:9px; color:var(--accent); font-size:9px; }
+  .centered-hero .cover-wordmark { top:122px; font-size:clamp(104px,16.3vw,244px); font-weight:700; letter-spacing:-.075em; line-height:1; color:var(--accent); }
+  .centered-hero .cover-wordmark i { font-weight:500; }
+  .centered-hero .cover-art { top:35%; height:24%; }
+  .falling-cookie { width:400px; height:400px; margin:-200px; }
+  .cookie-trail { display:none; }
+  .hero-margin-note { position:absolute; top:47%; width:160px; text-align:center; font-size:10px; line-height:1.65; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-foreground); }
+  .hero-margin-note::before { content:''; display:block; width:28px; height:1px; background:var(--accent); margin:0 auto 14px; }
+  .hero-margin-note.left { left:8%; }
+  .hero-margin-note.right { right:8%; }
+  .hero-margin-note strong { display:block; font-size:29px; font-weight:500; color:var(--accent); letter-spacing:-.04em; }
+  .centered-hero .cover-bottom { bottom:82px; gap:16px; }
+  .centered-hero .cover-caption { max-width:900px; }
+  .centered-hero .cover-caption h1 { font-size:clamp(28px,3.1vw,45px); max-width:900px; text-wrap:balance; }
+  .centered-hero .cover-caption .eyebrow { font-size:8px; margin-bottom:12px; }
+  .centered-hero .cover-action .button { background:var(--accent); color:var(--paper); padding:14px 25px; min-width:280px; }
+  .centered-hero .cover-action { gap:10px; }
+  .centered-hero .group-line { font-size:9px; }
+  .slide { padding:112px 5vw 104px; }
+  .slide-paper { max-width:1180px; min-height:calc(100svh - 216px); }
+  .slide-heading { gap:19px; margin-bottom:58px; }
+  .slide-heading h2 { max-width:970px; font-size:clamp(38px,4.6vw,66px); line-height:1.07; text-wrap:balance; }
+  .slide-heading .eyebrow { color:var(--accent); }
+  .slide-caption { padding-top:58px; gap:20px; }
+  .bottom-statement { font-size:clamp(30px,3.3vw,46px); line-height:1.1; }
+  .slide-caption>p:not(.bottom-statement) { font-size:13px; }
+  .folio { margin-top:38px; font-size:8px; opacity:.7; }
+  .business-slide { background:var(--paper); }
+  .business-layout { grid-template-columns:1fr 1.05fr; gap:7vw; }
+  .business-art { min-height:440px; border-radius:48% 48% 4px 4px; background:var(--muted); }
+  .recipe-stamp { top:43px; left:0; width:100%; text-align:center; font-size:8px; letter-spacing:.18em; }
+  .business-questions { gap:21px; }
+  .business-questions .question h3 { margin-bottom:6px; }
+  .business-cookies { margin-top:22px; }
+  .art-footnote { bottom:29px; }
+  .price-label { margin-top:2px; }
+  .math-layout { grid-template-columns:1fr 1.1fr; gap:6vw; align-items:center; }
+  .table-wrap { background:var(--paper); padding:30px 34px; border-radius:3px; }
+  .data-table caption { font-size:12px; margin-bottom:20px; text-align:center; }
+  .data-table th, .data-table td { padding:13px 16px; }
+  .data-table tbody th, .data-table tbody td { font-size:16px; }
+  .data-table thead { background:var(--muted); }
+  .data-table tbody tr:last-child { font-weight:600; }
+  .sample { margin-top:23px; padding-top:21px; }
+  .sample p { font-size:19px; }
+  .equation { font-size:clamp(55px,6vw,84px); }
+  .calculator { margin-top:16px; padding:22px 26px; background:var(--muted); border-radius:3px; }
+  .calculator output { font-size:32px; }
+  .dark-slide { --background:#35251d; --foreground:#fff4e2; --muted:#49372c; --muted-foreground:#d4bfaa; --border:#6b5140; --paper:#fff4e2; }
+  .dark-slide .slide-heading .eyebrow { color:var(--muted-foreground); }
+  .doubling { margin:0 auto 55px; width:100%; gap:32px; }
+  .doubling>div { flex:1; background:var(--muted); padding:30px 16px 34px; border-radius:3px; }
+  .doubling>div>span { margin-bottom:17px; }
+  #slide-4 .doubling strong { font-size:clamp(45px,6.3vw,88px); }
+  .doubling-arrow { flex-direction:column; gap:9px; }
+  .doubling-arrow svg { width:42px; }
+  .answer-grid { gap:32px 4vw; }
+  .answer-grid .question h3 { font-size:13px; }
+  .answer-grid .question>div { font-size:13px; line-height:1.75; }
+  .dark-slide .slide-caption { border-top:1px solid var(--border); margin-top:50px; padding-top:36px; }
+  #slide-6 { background:var(--paper); }
+  .time-comparison { max-width:800px; width:100%; margin:0 auto 50px; gap:28px; }
+  .time-bar { border-radius:5px 5px 0 0; }
+  .time-comparison strong { font-size:42px; }
+  .plan-layout { gap:45px; }
+  .plan-option { border-radius:100px 100px 5px 5px; padding:44px 24px 28px; text-align:center; }
+  .plan-option-top { flex-direction:column; align-items:center; gap:10px; }
+  .plan-option-top span:last-child { text-align:center; }
+  .plan-number { font-family:var(--body); font-weight:500; font-size:104px; letter-spacing:-.06em; margin:30px 0; }
+  .plan-time { justify-content:center; }
+  .plan-option.selected { background:var(--foreground); color:var(--paper); }
+  .plan-option.selected::after { height:5px; }
+  .plan-detail>h3 { font-size:34px; }
+  .plan-detail .question>div { font-size:13px; }
+  .budget-layout { gap:60px; }
+  .budget-amount { font-family:var(--body); font-size:clamp(60px,7vw,100px); font-weight:500; letter-spacing:-.07em; margin:25px 0; }
+  .budget-equations { background:var(--paper); color:#35251d; --muted-foreground:#776352; padding:35px 28px; border-radius:3px; }
+  .budget-equations .question+.question { margin-top:25px; }
+  .budget-math { font-size:21px; }
+  .recommendation-slide { background:var(--paper); }
+  .recommendation { font-size:clamp(28px,3.4vw,46px); max-width:1030px; line-height:1.32; margin-block:0 48px; }
+  .recommendation-evidence { gap:25px 35px; }
+  .recommendation-evidence .question>div { font-size:13px; }
+  .reflections { gap:0; }
+  .reflection { padding-block:26px; border-bottom:1px solid var(--border); }
+  .reflection-index { color:var(--accent); font-size:35px; }
+  .reflection label { font-size:16px; font-weight:600; }
+  .reflection textarea { line-height:1.75; font-size:14px; }
+  .reflection-help { margin-top:25px; }
+}
+@media screen and (max-height:760px) and (min-width:701px) {
+  .centered-hero .cover-wordmark { top:112px; font-size:clamp(105px,14vw,185px); }
+  .centered-hero .cover-art { top:35%; height:24%; }
+  .falling-cookie { width:330px; height:330px; margin:-165px; }
+  .centered-hero .cover-bottom { bottom:77px; gap:12px; }
+  .centered-hero .cover-caption h1 { font-size:32px; }
+  .centered-hero .cover-action { gap:6px; }
+  .centered-hero .cover-action .button { padding:12px 23px; }
+}
+@media screen and (max-width:700px) {
+  .site-header { padding-inline:18px; }
+  .header-actions { gap:0; }
+  .header-actions .button { font-size:10px; }
+  .header-actions .button:last-child { padding:7px 10px; }
+  .centered-hero .cover-wordmark { top:142px; font-size:21vw; }
+  .centered-hero .cover-topline { margin-top:12px; font-size:7px; }
+  .centered-hero .cover-art { top:33%; height:24%; }
+  .falling-cookie { width:320px; height:320px; margin:-160px; }
+  .hero-margin-note { display:none; }
+  .centered-hero .cover-bottom { bottom:81px; gap:12px; }
+  .centered-hero .cover-caption h1 { font-size:29px; }
+  .centered-hero .cover-action .button { min-width:255px; padding:12px 18px; font-size:11px; }
+  .slide { padding:104px 22px 95px; }
+  .slide-heading { gap:16px; margin-bottom:36px; }
+  .slide-heading h2 { font-size:38px; }
+  .business-layout, .math-layout { grid-template-columns:1fr; gap:36px; }
+  .business-art { min-height:385px; }
+  .table-wrap { padding:25px 18px; }
+  .slide-caption { padding-top:42px; }
+  .doubling { gap:13px; margin-bottom:35px; }
+  .doubling>div { padding:23px 8px; }
+  #slide-4 .doubling strong { font-size:clamp(28px,7.5vw,48px); }
+  .doubling>div>span { font-size:8px; }
+  .doubling-arrow { font-size:11px; }
+  .doubling-arrow svg { width:22px; }
+  .plan-layout { gap:30px; }
+  .plan-option { padding:35px 12px 25px; }
+  .plan-number { font-size:80px; }
+  .budget-layout { gap:35px; }
+  .budget-amount { font-size:75px; }
+  .recommendation { font-size:30px; }
+  .reflection { padding-block:23px; }
+  .reflection label { font-size:14px; }
+  .reflection textarea { font-size:13px; }
+}
+@media screen and (max-width:700px) and (max-height:720px) {
+  .centered-hero .cover-wordmark { top:110px; }
+  .falling-cookie { width:240px; height:240px; margin:-120px; }
+  .centered-hero .cover-caption h1 { font-size:25px; }
+  .centered-hero .cover-action { gap:6px; }
+  .centered-hero .cover-caption .eyebrow { margin-bottom:8px; }
+}
+@media print { .hero-margin-note { display:none; } }

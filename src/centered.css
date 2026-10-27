@@ -13,6 +13,7 @@ body { font-family:var(--body); }
 .business-cookies .cookie-landing svg { inset:0; transform:rotate(-10deg); }
 .journey-cookie { display:none; }
 @media screen {
+  .cookie-journey-ready .falling-cookies { transform:none; }
   .cookie-journey-ready .main-cookie, .cookie-journey-ready .cookie-landing svg { visibility:hidden; }
   .cookie-journey-ready .journey-cookie { display:block; position:fixed; top:0; left:0; width:340px; height:340px; z-index:5; pointer-events:none; will-change:transform; }
   .journey-cookie svg { width:100%; height:100%; display:block; }
