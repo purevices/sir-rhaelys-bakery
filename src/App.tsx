@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Button } from './components/ui/button';
-import { Cookie, Ingredient, CostChart, WorkerScene } from './components/Artwork';
+import { Cookie, CostChart, WorkerScene } from './components/Artwork';
 import { chapters, directRows, inverseRows, peso, recommendation, directAnswers, inverseAnswers, reflections } from './content';
 
 type Details = { members: string[]; section: string; group: string; price: string };
 const defaultDetails: Details = { members: ['', '', '', ''], section: '', group: '', price: '' };
 const roles = ['Business Planner', 'Math Analyst', 'Data & Budget Manager', 'Presentation Designer'];
 const clamp = (n: number, a=0, b=1) => Math.min(b, Math.max(a,n));
-const smooth = (n:number) => { const x=clamp(n);return x*x*(3-2*x); };
-const segment = (p:number,start:number,end:number) => smooth((p-start)/(end-start));
 
 function Arrow({ left=false }: {left?:boolean}) { return <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" style={{transform:left?'rotate(180deg)':undefined}}><path d="M3 10H17M11 4L17 10 11 16" stroke="currentColor" strokeWidth="1.4"/></svg>; }
 function ScrollSlide({ id, number, title, children, className='', caption }: { id:string;number:number;title:string;children:ReactNode;className?:string;caption?:ReactNode }) {
@@ -25,22 +23,35 @@ function Calculator({ type, value, onChange }: {type:'direct'|'inverse';value:st
 
 function Cover({ details, motion, start }: {details:Details;motion:boolean;start:()=>void}) {
   const track=useRef<HTMLElement>(null); const [progress,setProgress]=useState(0);
-  useEffect(()=>{if(!motion){setProgress(0);return;}let raf=0,target=0,current=0,last=0;const animate=(time:number)=>{const dt=Math.min(time-last||16,40);last=time;current+=(target-current)*(1-Math.exp(-dt/55));if(Math.abs(target-current)<.0001)current=target;setProgress(current);raf=current!==target?requestAnimationFrame(animate):0;};const tick=()=>{if(!track.current)return;const r=track.current.getBoundingClientRect();target=clamp(-r.top/(track.current.offsetHeight-innerHeight));if(!raf){last=0;raf=requestAnimationFrame(animate);}};addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();return()=>{removeEventListener('scroll',tick);removeEventListener('resize',tick);cancelAnimationFrame(raf);};},[motion]);
-  const split=segment(progress,.06,.28)*(1-segment(progress,.35,.53));
-  const rows=segment(progress,.37,.66); const prep=segment(progress,.71,.95);
-  const caption=progress<.3?0:progress<.65?1:progress<.85?2:3;
-  return <section id="slide-1" ref={track} data-slide="1" className={`cover-track ${!motion?'static-cover':''}`} aria-labelledby="cover-title"><div className="cover-sticky">
+  useEffect(()=>{
+    if(!motion){setProgress(0);return;}
+    let frame=0;
+    const measure=()=>{
+      frame=0;
+      if(!track.current)return;
+      const top=track.current.getBoundingClientRect().top;
+      const distance=Math.max(1,track.current.offsetHeight-innerHeight);
+      setProgress(clamp(-top/distance));
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);
+    const observer=new ResizeObserver(schedule);
+    if(track.current)observer.observe(track.current);
+    measure();
+    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);observer.disconnect();cancelAnimationFrame(frame);};
+  },[motion]);
+  return <section id="slide-1" ref={track} data-slide="1" className={`cover-track centered-hero ${!motion?'static-cover':''}`} aria-labelledby="cover-title"><div className="cover-sticky">
     <div className="cover-topline"><span>GRADE 9 MATHEMATICS · QUARTER 2</span><span>A LITTLE BAKERY. A BIG DECISION.</span></div>
     <div className="cover-wordmark" aria-hidden="true">Sweet <i>Bites.</i></div>
     <div className="cover-art" aria-hidden="true">
-      <div className="cookie-formation" style={{'--row-progress':rows,'--prep-progress':prep} as CSSProperties}>
-        {Array.from({length:12},(_,i)=>{const col=i%4,row=Math.floor(i/4);const mobile=typeof window!=='undefined'&&innerWidth<700;const dx=(col-1.5)*(mobile?63:126),dy=(row-1)*(mobile?63:118);return <div key={i} className={`formation-cookie ${i===5?'lead-cookie':''}`} style={{transform:`translate(${rows*dx}px,${rows*dy-prep*700}px) scale(${i===5?1+split*.24-rows*.66:.05+rows*.29}) rotate(${split*12+rows*(i%2?8:-8)}deg)`,visibility:i!==5&&rows===0?'hidden':undefined}}><Cookie spread={i===5?split*26:0}/></div>})}
-        {['Flour','Sugar','Butter','Chocolate chips'].map((name,i)=>{const mobile=typeof window!=='undefined'&&innerWidth<700;return <span key={name} className={`ingredient-label ingredient-${i}`} style={{transform:`translate(${(i%2?1:-1)*(mobile?75+split*35:100+split*105)}px,${(i<2?-1:1)*(mobile?45+split*25:55+split*38)-prep*650}px) scale(${split})`}}><Ingredient type={i}/><span>{name}</span></span>})}
+      <div className="falling-cookies" data-progress={progress.toFixed(4)} style={{'--hero-progress':progress} as CSSProperties}>
+        <div className="falling-cookie cookie-trail far-cookie"><Cookie/></div>
+        <div className="falling-cookie cookie-trail near-cookie"><Cookie/></div>
+        <div className="falling-cookie main-cookie"><Cookie/></div>
       </div>
-      <div className="cover-workers" style={{transform:`translateY(${(1-prep)*700}px)`}}><WorkerScene workers={progress>.9?8:4} progress={progress}/></div>
-      <span className="art-note art-note-left">EST. IN MATH CLASS<br/>HOMEMADE COOKIES</span><span className="art-note art-note-right">ONE RECIPE.<br/>COUNTLESS POSSIBILITIES.</span>
     </div>
-    <div className="cover-bottom"><div className="cover-caption"><span className="eyebrow">MATH IN BUSINESS / THE SMART FOOD BUSINESS CHALLENGE</span><h1 id="cover-title">{caption===0?'Every Smart Business Starts With One Cookie.':caption===1?'Direct variation shows how the cost increases as we produce more cookies.':caption===2?'1 cookie costs ₱50. 120 cookies cost ₱6,000.':'Can mathematics help Sweet Bites make the smarter business decision?'}</h1>{caption===3&&<p className="cover-plan-line">Plan A: 4 workers → 6 hours <span>/</span> Plan B: 8 workers → 3 hours</p>}{caption>=2&&<p className="micro">Inverse variation shows how more workers can reduce preparation time.</p>}</div><div className="cover-action"><span className="group-line">{details.group?`Group ${details.group}`:'Your group'} · {details.section||'Your section'}<br/>{details.members.filter(Boolean).join(' / ')||'Add your names in Group details'}</span><Button onClick={start}>Start the Business Challenge <Arrow/></Button><span className="micro cover-scroll">SCROLL TO EXPLORE THE RECIPE ↓</span></div></div>
+    <div className="cover-bottom"><div className="cover-caption"><span className="eyebrow">MATH IN BUSINESS / THE SMART FOOD BUSINESS CHALLENGE</span><h1 id="cover-title">Every Smart Business Starts With One Cookie.</h1></div><div className="cover-action"><span className="group-line">{details.group?`Group ${details.group}`:'Your group'} · {details.section||'Your section'}<br/>{details.members.filter(Boolean).join(' / ')||'Add your names in Group details'}</span><Button onClick={start}>Start the Business Challenge <Arrow/></Button><span className="micro cover-scroll">SCROLL AT YOUR OWN PACE ↓</span></div></div>
   </div></section>;
 }
 
@@ -57,8 +68,21 @@ export function App() {
   useEffect(()=>{try{localStorage.setItem('sweet-bites-details',JSON.stringify(details));}catch{/* Storage is optional. */}},[details]);
   useEffect(()=>{try{localStorage.setItem('sweet-bites-reflection',JSON.stringify(refl));}catch{/* Storage is optional. */}},[refl]);
   const go=(n:number)=>{document.getElementById(`slide-${clamp(n,1,10)}`)?.scrollIntoView({behavior:motion?'smooth':'instant',block:'start'});setMenu(false);};
-  useEffect(()=>{const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)setActive(Number((entry.target as HTMLElement).dataset.slide));}},{rootMargin:'-40% 0px -45% 0px',threshold:0});document.querySelectorAll('[data-slide]').forEach(el=>observer.observe(el));return()=>observer.disconnect();},[]);
-  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(dialog||menu||(e.target as HTMLElement)?.closest('input,textarea,button,a,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(active+1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(active-1);}if(e.key==='Home'){e.preventDefault();go(1);}if(e.key==='End'){e.preventDefault();go(10);}};addEventListener('keydown',key);return()=>removeEventListener('keydown',key);});
+  useEffect(()=>{
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      const marker=innerHeight*.45;
+      for(const slide of document.querySelectorAll<HTMLElement>('[data-slide]')){
+        const rect=slide.getBoundingClientRect();
+        if(rect.top<=marker&&rect.bottom>marker){setActive(Number(slide.dataset.slide));break;}
+      }
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();
+    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);cancelAnimationFrame(frame);};
+  },[]);
+  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.ctrlKey||e.metaKey||e.altKey||dialog||menu||(e.target as HTMLElement)?.closest('input,textarea,button,a,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(active+1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(active-1);}if(e.key==='Home'){e.preventDefault();go(1);}if(e.key==='End'){e.preventDefault();go(10);}};addEventListener('keydown',key);return()=>removeEventListener('keydown',key);});
   const batch=Number(budgetQty);const validBatch=budgetQty.trim()!==''&&Number.isInteger(batch)&&batch>0&&batch<=100000;const spend=validBatch?batch*50:0;
   return <div className={`app bg-background text-foreground ${motion?'motion-on':'motion-off'}`}>
     <a className="skip-link" href="#slide-2">Skip opening animation</a>
