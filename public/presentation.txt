@@ -1,0 +1,96 @@
+MATH IN BUSINESS: THE SMART FOOD BUSINESS CHALLENGE
+Sweet Bites — Homemade Cookies
+Grade 9 Mathematics, Quarter 2. Topic: Direct and Inverse Variation.
+Group: 3–4 students. Group members and section: editable in the website's Group details.
+
+GOAL
+How can mathematics help our food business save money, manage workers, and make better decisions?
+We act as young entrepreneurs and math analysts: calculate production cost using direct variation, calculate preparation time using inverse variation, analyze and evaluate plans, and make a recommendation supported by mathematical evidence.
+AUDIENCE: The Mathematics teacher, acting as business consultant.
+ROLES: Member 1 — Business Planner: creates the business concept and helps make decisions. Member 2 — Math Analyst: checks direct and inverse calculations. Member 3 — Data & Budget Manager: organizes tables, costs, workers, time, and budget. Member 4 — Presentation Designer: organizes the information and designs this website, adapted from the PowerPoint designer role. A three-member group can share the design role. Everyone must contribute and understand the mathematics.
+SITUATION: A small food business receives a large customer order. How much will it cost? How long will it take? How many workers should we use? Which plan is smartest?
+OUTPUT: Ten presentation-style website slides, adapted from the 8–10-slide PowerPoint brief.
+
+01 — BUSINESS COVER
+Sweet Bites. Homemade Cookie Business. Grade 9 Mathematics. Group members and section: fill in your actual details. Cookie illustrations form the business visual identity.
+Every Smart Business Starts With One Cookie.
+Direct variation shows how the cost increases as we produce more cookies.
+1 cookie costs ₱50. 120 cookies cost ₱6,000.
+Inverse variation shows how more workers can reduce preparation time.
+Plan A: 4 workers → 6 hours. Plan B: 8 workers → 3 hours.
+Can mathematics help Sweet Bites make the smarter business decision?
+
+02 — OUR BUSINESS
+What product are we selling? Sweet Bites homemade chocolate-chip cookies.
+Who are our target customers? Students, teachers, families, and people wanting snacks or small treats for gatherings.
+What is our selling price? To be decided after checking all expenses and desired profit. The editable proposed selling price is separate from the ₱50 production cost.
+Why did we choose cookies? They are easy to portion and share; one recipe makes batch ingredient needs straightforward to calculate.
+Why are they practical for a small business? We can plan small batches, track cost per piece, and adjust orders to the budget and available kitchen capacity.
+
+03 — DIRECT VARIATION: PRODUCTION COST
+Producing 1 cookie costs ₱50.
+x = number of cookies; y = total production cost in pesos.
+k = y/x = 50 pesos per cookie for x > 0.
+Equation: y = kx = 50x.
+Table: 20 cookies = ₱1,000; 40 = ₱2,000; 60 = ₱3,000; 80 = ₱4,000; 100 = ₱5,000; 150 = ₱7,500.
+Sample: y = 50(60) = ₱3,000.
+The website includes a live quantity calculator and a straight-line graph through the origin.
+
+04 — DIRECT VARIATION ANALYSIS
+Is this a direct variation? Why? Yes. y = 50x and y/x = 50, so production cost per cookie is constant.
+What happens to the cost when products increase? The total cost increases proportionally; twice as many cookies require twice the production budget.
+How much to produce 150 products? y = 50(150) = ₱7,500. This is production cost, not selling price or profit.
+What if the order doubles? 150 → 300 cookies: y = 50(300) = ₱15,000. Added production cost: ₱7,500.
+Should we automatically accept the doubled order? No. Confirm the ₱15,000 production budget, ingredient supply, labor, equipment, preparation time, deadline, and a selling price that covers expenses and leaves profit. A bigger order is not automatically better.
+
+05 — INVERSE VARIATION: WORKERS AND PREPARATION TIME
+4 workers finish preparation in 6 hours.
+w = number of workers; t = preparation time in hours.
+k = wt = 4 × 6 = 24 worker-hours.
+Equation: t = k/w = 24/w, for w > 0.
+Table: 2 workers = 12 hours; 4 = 6 hours; 6 = 4 hours; 8 = 3 hours; 12 = 2 hours.
+Sample: t = 24/8 = 3 hours.
+The website includes a live worker-count calculator.
+
+06 — INVERSE VARIATION ANALYSIS
+Is this an inverse variation? Why? Yes. wt = 24 stays constant, so t = 24/w. The task is fixed and workers equally productive.
+What happens when more workers are added? Preparation time decreases; doubling workers halves the time in this model.
+How long will 8 workers take? t = 24/8 = 3 hours, half the time of four workers.
+What if workers are reduced? Preparation takes longer; reducing 4 to 2 workers increases 6 to 12 hours.
+Do more workers always mean the best plan? No. Labor costs, budget, workspace, equipment, and coordination limit larger teams. Fastest is not automatically most practical.
+
+07 — THE BUSINESS DECISION
+Customer order: 120 cookies. Production cost: 120 × ₱50 = ₱6,000.
+Plan A: 4 workers. t = 24/4 = 6 hours. Advantages: a smaller team may fit a smaller kitchen and be easier to coordinate; practical if six hours are available. Disadvantages: may miss a short deadline and leave less flexibility for baking, packing, or delivery.
+Plan B: 8 workers. t = 24/8 = 3 hours. Faster by 3 hours, a 50% reduction. Advantages: helpful for urgent preparation. Disadvantages: needs sufficient workers, equipment, workspace, and coordination; actual labor charges must be checked.
+Both plans represent 24 worker-hours. No wage was given, so neither plan is proven cheaper. Equal worker-hours do not prove equal real labor costs when pay arrangements are unknown.
+Choose Plan B for urgency if additional workers and resources can be supported. Otherwise Plan A may be more practical with a six-hour window. Final choice depends on deadline, labor cost, workspace, equipment, and budget.
+
+08 — BUDGET CHALLENGE
+Budget: ₱6,000. Production cost: ₱50 per cookie. Order: 120 cookies.
+Total production cost = 120 × ₱50 = ₱6,000.
+Remaining budget = ₱6,000 − ₱6,000 = ₱0.
+Is the budget enough? Exactly enough for production, using 100% of the budget. It leaves no remaining money for labor, packaging, transportation, emergencies, or profit. A selling price and other costs are still needed to establish actual profit.
+The website includes a visual budget bar and a quantity control.
+
+09 — OUR FINAL DECISION
+Based on our mathematical analysis, we recommend Plan B if the order must be completed quickly and the business can support the additional workers. Otherwise, Plan A is safer when labor cost, workspace, and budget are more important.
+Direct Variation tells us: production cost increases proportionally; y = 50x and 120 cookies cost ₱6,000.
+Inverse Variation tells us: preparation time decreases as workers increase; t = 24/w for a fixed task.
+Our chosen plan is: Plan B if urgent and feasible; otherwise Plan A when a six-hour window and practical limits favor it.
+We chose this plan because: it balances deadline needs with workers, equipment, workspace, and budget.
+Our mathematical evidence shows: Plan B = 3 hours; Plan A = 6 hours; production consumes 100% of the ₱6,000 budget. Wages and actual profit remain unknown.
+
+10 — REFLECTION (MODEL ANSWERS FOR GROUP REVIEW)
+What did we learn about Direct Variation? A constant cost per cookie means total cost grows in the same proportion as cookie quantity: y = 50x.
+What did we learn about Inverse Variation? For fixed preparation work and equally productive workers, workers × hours remains constant: wt = 24.
+How did mathematics help us make a business decision? We calculated ₱6,000 for 120 cookies, compared 6 and 3 hours, and saw that production exhausts the budget before other expenses.
+What was the most challenging part? Model response: balancing speed with practical limits when wages and the deadline are unknown. Replace with your group's actual experience.
+If real business owners, what would we do differently? Get ingredient, packaging, delivery, and wage quotes; test preparation time; set a profitable selling price; confirm the deadline and equipment capacity; and keep an emergency reserve.
+
+TEACHER NOTES / MATHEMATICAL VERIFICATION
+Direct model assumes a constant ₱50 production cost per cookie and excludes fixed business expenses. Its graph passes through (0,0).
+Inverse model assumes fixed work, equal productivity, evenly divisible tasks, enough workspace and equipment. Zero workers is undefined. Calculators accept positive whole numbers and reject blank, zero, negative, and fractional inputs. Time output can be rounded to two decimals.
+The supplied 24 worker-hours is used to compare plans for the order. No formula connecting quantity and preparation work was supplied; changing batch size does not change the preparation model. Preparation time does not guarantee total baking or delivery time.
+No worker wages, deadline, selling price, profit, or final labor bill were supplied. No such amounts have been invented.
+RUBRIC: mathematical accuracy, reasoning, problem-solving, real-life application, and presentation quality. The output should be organized, creative, clear, complete, and supported by meaningful calculations and practical reasoning.
