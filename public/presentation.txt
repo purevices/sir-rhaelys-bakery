@@ -1,5 +1,5 @@
 MATH IN BUSINESS: THE SMART FOOD BUSINESS CHALLENGE
-Sweet Bites — Homemade Cookies
+Sir Rhaelys Bakery — Homemade Cookies
 Grade 9 Mathematics, Quarter 2. Topic: Direct and Inverse Variation.
 Group: 3–4 students. Group members and section: editable in the website's Group details.
 
@@ -12,16 +12,16 @@ SITUATION: A small food business receives a large customer order. How much will 
 OUTPUT: Ten presentation-style website slides, adapted from the 8–10-slide PowerPoint brief.
 
 01 — BUSINESS COVER
-Sweet Bites. Homemade Cookie Business. Grade 9 Mathematics. Group members and section: fill in your actual details. Cookie illustrations form the business visual identity.
-Every Smart Business Starts With One Cookie.
+Sir Rhaelys Bakery. Homemade chocolate-chip cookie business. Grade 9 Mathematics. Group members and section: fill in your actual details. Cookie illustrations form the business visual identity.
+Sir Rhaelys Bakery.
 Direct variation shows how the cost increases as we produce more cookies.
 1 cookie costs ₱50. 120 cookies cost ₱6,000.
 Inverse variation shows how more workers can reduce preparation time.
 Plan A: 4 workers → 6 hours. Plan B: 8 workers → 3 hours.
-Can mathematics help Sweet Bites make the smarter business decision?
+Can mathematics help Sir Rhaelys Bakery make the smarter business decision?
 
 02 — OUR BUSINESS
-What product are we selling? Sweet Bites homemade chocolate-chip cookies.
+What product are we selling? Sir Rhaelys Bakery homemade chocolate-chip cookies.
 Who are our target customers? Students, teachers, families, and people wanting snacks or small treats for gatherings.
 What is our selling price? To be decided after checking all expenses and desired profit. The editable proposed selling price is separate from the ₱50 production cost.
 Why did we choose cookies? They are easy to portion and share; one recipe makes batch ingredient needs straightforward to calculate.
@@ -94,3 +94,4 @@ Inverse model assumes fixed work, equal productivity, evenly divisible tasks, en
 The supplied 24 worker-hours is used to compare plans for the order. No formula connecting quantity and preparation work was supplied; changing batch size does not change the preparation model. Preparation time does not guarantee total baking or delivery time.
 No worker wages, deadline, selling price, profit, or final labor bill were supplied. No such amounts have been invented.
 RUBRIC: mathematical accuracy, reasoning, problem-solving, real-life application, and presentation quality. The output should be organized, creative, clear, complete, and supported by meaningful calculations and practical reasoning.
+

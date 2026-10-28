@@ -1,4 +1,4 @@
-export const chapters = ['The beginning', 'Our business', 'Production cost', 'Cost analysis', 'Workers & time', 'Time analysis', 'The decision', 'Budget challenge', 'Our recommendation', 'Reflection'];
+export const chapters = ['Opening', 'Our bakery', 'Direct variation', 'Order analysis', 'Inverse variation', 'Time analysis', 'Plan comparison', 'Budget', 'Decision', 'Reflection'];
 export const directRows = [20, 40, 60, 80, 100, 150];
 export const inverseRows = [2, 4, 6, 8, 12];
 export const peso = (value: number) => `₱${value.toLocaleString('en-PH', { maximumFractionDigits: 2 })}`;

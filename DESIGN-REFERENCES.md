@@ -1,4 +1,4 @@
-# Sweet Bites — bakery editorial edition
+# Sir Rhaelys Bakery — bakery editorial edition
 
 Reviewed visually in Dribbble on October 27, 2026:
 
@@ -6,4 +6,4 @@ Reviewed visually in Dribbble on October 27, 2026:
 - [Bakery Website Design, Joy Saha](https://dribbble.com/shots/27220529-Bakery-Website-Design): oversized warm typography and a single central bakery product.
 - [JOVELLE — Warm & Elegant Bakery Website UI, Jebin Akter](https://dribbble.com/shots/27646527-JOVELLE-Warm-Elegant-Bakery-Website-UI): cream/chocolate chapter contrast and editorial product composition.
 
-These are visual references, not imported templates or assets. The implementation retains Sweet Bites' original SVG artwork, locally bundled Playfair Display and Inter, complete ten-chapter assignment, and accessible calculators. The hero's persistent cookie travels into the recipe illustration as a function of scroll position; there are no timed loops or fades. With motion disabled, both scenes show their static illustrations. `src/bakery.css` defines the new visual edition.
+These are visual references, not imported templates or assets. The implementation uses original SVG artwork, locally bundled Playfair Display and Inter, all ten assignment chapters, and accessible calculators. One cookie travels through the scenes according to scroll position; there are no timed loops or fades. With motion disabled, the content and original illustrations remain available. `src/bakery.css` defines this visual edition.

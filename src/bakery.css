@@ -1,4 +1,4 @@
-/* Sweet Bites / bakery editorial edition. Shared tokens keep every chapter coherent. */
+/* Sir Rhaelys Bakery / bakery editorial edition. Shared tokens keep every chapter coherent. */
 :root {
   --background:#faf3e7;
   --foreground:#35251d;
@@ -28,7 +28,7 @@ html .app { --accent:#b74720; }
   .centered-hero { height:240svh; }
   .centered-hero .cover-sticky { background:var(--background); }
   .centered-hero .cover-topline { margin-top:9px; color:var(--accent); font-size:9px; }
-  .centered-hero .cover-wordmark { top:122px; font-size:clamp(104px,16.3vw,244px); font-weight:700; letter-spacing:-.075em; line-height:1; color:var(--accent); }
+  .centered-hero .cover-wordmark { top:133px; font-size:clamp(70px,9vw,118px); font-weight:700; letter-spacing:-.075em; line-height:1; color:var(--accent); white-space:nowrap; }
   .centered-hero .cover-wordmark i { font-weight:500; }
   .centered-hero .cover-art { top:35%; height:24%; }
   .falling-cookie { width:400px; height:400px; margin:-200px; }
@@ -40,7 +40,7 @@ html .app { --accent:#b74720; }
   .hero-margin-note strong { display:block; font-size:29px; font-weight:500; color:var(--accent); letter-spacing:-.04em; }
   .centered-hero .cover-bottom { bottom:82px; gap:16px; }
   .centered-hero .cover-caption { max-width:900px; }
-  .centered-hero .cover-caption h1 { font-size:clamp(28px,3.1vw,45px); max-width:900px; text-wrap:balance; }
+  .centered-hero .cover-caption h1 { font-size:clamp(30px,3.3vw,48px); max-width:900px; text-wrap:balance; }
   .centered-hero .cover-caption .eyebrow { font-size:8px; margin-bottom:12px; }
   .centered-hero .cover-action .button { background:var(--accent); color:var(--paper); padding:14px 25px; min-width:280px; }
   .centered-hero .cover-action { gap:10px; }
@@ -92,6 +92,11 @@ html .app { --accent:#b74720; }
   .time-bar { border-radius:5px 5px 0 0; }
   .time-comparison strong { font-size:42px; }
   .plan-layout { gap:45px; }
+  .slide-paper:has(.plan-layout), .slide-paper:has(.budget-layout), .slide-paper:has(.recommendation) { position:relative; }
+  .cookie-plan-scene, .cookie-budget-scene, .cookie-decision-scene { position:absolute; pointer-events:none; }
+  .cookie-plan-scene { top:140px; left:20%; width:95px; height:95px; }
+  .cookie-budget-scene { top:145px; left:50%; width:100px; height:100px; }
+  .cookie-decision-scene { top:120px; right:5px; width:105px; height:105px; }
   .plan-option { border-radius:100px 100px 5px 5px; padding:44px 24px 28px; text-align:center; }
   .plan-option-top { flex-direction:column; align-items:center; gap:10px; }
   .plan-option-top span:last-child { text-align:center; }
@@ -111,6 +116,8 @@ html .app { --accent:#b74720; }
   .recommendation-evidence { gap:25px 35px; }
   .recommendation-evidence .question>div { font-size:13px; }
   .reflections { gap:0; }
+  .reflection-slide .slide-paper { position:relative; }
+  .cookie-final-stop { position:absolute; z-index:0; width:134px; height:134px; top:-180px; left:calc(50% + 26px); transform:translateX(-50%); pointer-events:none; }
   .reflection { padding-block:26px; border-bottom:1px solid var(--border); }
   .reflection-index { color:var(--accent); font-size:35px; }
   .reflection label { font-size:16px; font-weight:600; }
@@ -131,7 +138,8 @@ html .app { --accent:#b74720; }
   .header-actions { gap:0; }
   .header-actions .button { font-size:10px; }
   .header-actions .button:last-child { padding:7px 10px; }
-  .centered-hero .cover-wordmark { top:142px; font-size:21vw; }
+  .centered-hero .cover-wordmark { top:137px; font-size:clamp(53px,13.5vw,76px); white-space:normal; }
+  .centered-hero .cover-wordmark i { display:block; margin-top:-.08em; }
   .centered-hero .cover-topline { margin-top:12px; font-size:7px; }
   .centered-hero .cover-art { top:33%; height:24%; }
   .falling-cookie { width:320px; height:320px; margin:-160px; }
@@ -153,6 +161,9 @@ html .app { --accent:#b74720; }
   .doubling-arrow { font-size:11px; }
   .doubling-arrow svg { width:22px; }
   .plan-layout { gap:30px; }
+  .cookie-plan-scene { top:180px; left:50%; width:74px; height:74px; transform:translateX(-50%); }
+  .cookie-budget-scene { top:190px; left:auto; right:10px; width:76px; height:76px; }
+  .cookie-decision-scene { top:165px; right:5px; width:74px; height:74px; }
   .plan-option { padding:35px 12px 25px; }
   .plan-number { font-size:80px; }
   .budget-layout { gap:35px; }
