@@ -1,28 +1,28 @@
-# Sir Rhaelys Bakery — Math in Business
+# Sir Rhaelys Bakery
 
-A ten-slide, responsive Grade 9 Mathematics presentation built with React, TypeScript, Tailwind CSS, and shadcn-style Button / Radix Dialog primitives. No external runtime assets, animation libraries, or network services are required.
+A math presentation that runs like a small business. One cookie rolls through ten scenes as you scroll, while the numbers show whether the bakery can take the order.
 
-## Run locally
+<img src="docs/opening.png" alt="Opening slide: Sir Rhaelys Bakery in large red serif type, with a chocolate chip cookie and the question, could we take a 120-cookie order?" width="820">
+
+## What's inside
+
+- **Direct and inverse variation**, worked out with the bakery's own costs, orders and staff.
+- **Two calculators** with complete tables, a production graph, a plan comparison and a budget chart.
+- **Teacher notes** with the assumptions and checks behind each answer.
+- **Your own details.** Add group names, a selling price and a reflection. They stay in your browser.
+- **Works for everyone.** It supports the keyboard, printing and reduced motion, and has a [text-only version](public/presentation.txt).
+
+Scroll at your own pace, open the slide list, or use the arrow keys and Page Up / Page Down.
+
+## Run it yourself
+
+You need Node.js.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. Scroll naturally, use the slide index, or navigate with previous/next controls. Page Up / Page Down and left/right arrow keys navigate slides when focus is outside a control.
+Then open http://127.0.0.1:4173. Run `npm run build` to make a `dist` folder that any static host can serve.
 
-## Production build
-
-```sh
-npm run build
-npm run preview
-```
-
-Deploy the generated `dist` folder to static hosting. `dist/index.html` is generated from the root source; edit `src/` instead.
-
-## Included
-
-All ten required sections; both complete tables and calculators; production graph; plan comparison; budget visualization; editable group identities, selling-price placeholder, and reflection; teacher notes including assumptions and verification; print styles; a complete no-JavaScript text alternative at `/presentation.txt`.
-
-The page uses a centered, scrolling layout. The browser scrollbar is hidden while native scrolling remains available. One cookie follows a measured path through all ten scenes in direct proportion to scroll progress, without timed playback. With motion off, all content remains available. Motion off and system reduced-motion settings remove the long opening animation while preserving all lesson content. Playfair Display and Inter are bundled locally from Fontsource. Printing includes mathematical verification notes. Optional browser-local storage preserves group details and reflection; no information is sent to a server.
-
+Built with React, TypeScript, Tailwind CSS and Radix Dialog. The fonts are Playfair Display and Inter, both included, so it needs no outside services.
